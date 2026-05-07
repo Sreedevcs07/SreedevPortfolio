@@ -1,0 +1,157 @@
+<div class="ai-widget-container @(IsOpen ? "open" : "")">
+    <!-- Chat Button -->
+    <button class="ai-fab primary-button shadow-lg" @onclick="ToggleChat">
+        @if (IsOpen)
+        {
+            <i class="bi bi-x-lg"></i>
+        }
+        else
+        {
+            <i class="bi bi-robot fs-5"></i>
+        }
+    </button>
+
+    <!-- Chat Window -->
+    <div class="ai-chat-window glass-panel">
+        <div class="chat-header p-3 border-bottom border-secondary d-flex align-items-center">
+            <div class="avatar bg-gradient-primary me-2 rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                <i class="bi bi-robot text-white small"></i>
+            </div>
+            <div>
+                <h6 class="mb-0 fw-bold">Sreedev's AI</h6>
+                <small class="text-secondary" style="font-size: 0.75rem;">Ask me anything!</small>
+            </div>
+        </div>
+        
+        <div class="chat-body p-3 text-start overflow-auto" style="max-height: 250px;">
+            <div class="message bot-message mb-3">
+                <div class="message-bubble glass-panel px-3 py-2 small d-inline-block">
+                    Hi! I'm Sreedev's virtual assistant. Want to know more about his experience, skills, or projects?
+                </div>
+            </div>
+            
+            @foreach (var msg in Messages)
+            {
+                <div class="message @(msg.IsUser ? "user-message text-end" : "bot-message") mb-2">
+                    <div class="message-bubble @(msg.IsUser ? "bg-accent-cyan text-white border-0" : "glass-panel") px-3 py-2 small d-inline-block" style="border-radius: 12px;">
+                        @msg.Text
+                    </div>
+                </div>
+            }
+        </div>
+        
+        <div class="chat-footer p-2 border-top border-secondary">
+            <div class="input-group">
+                <input type="text" class="form-control glass-input border-0 bg-transparent text-white" placeholder="Type a message..." @bind="CurrentMessage" @bind:event="oninput" @onkeyup="HandleKeyUp" />
+                <button class="btn text-accent-cyan" type="button" @onclick="SendMessage">
+                    <i class="bi bi-send-fill"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ai-widget-container {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1050;
+    }
+
+    .ai-fab {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        z-index: 2;
+        padding: 0;
+    }
+
+    .ai-chat-window {
+        position: absolute;
+        bottom: 80px;
+        right: 0;
+        width: 320px;
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+        pointer-events: none;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-origin: bottom right;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    .ai-widget-container.open .ai-chat-window {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+    }
+    
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    }
+    
+    .bg-accent-cyan {
+        background-color: var(--accent-cyan);
+    }
+</style>
+
+@code {
+    private bool IsOpen = false;
+    private string CurrentMessage = "";
+    private List<ChatMessage> Messages = new();
+
+    private void ToggleChat()
+    {
+        IsOpen = !IsOpen;
+    }
+
+    private async Task SendMessage()
+    {
+        if (string.IsNullOrWhiteSpace(CurrentMessage)) return;
+
+        Messages.Add(new ChatMessage { Text = CurrentMessage, IsUser = true });
+        var userMsg = CurrentMessage;
+        CurrentMessage = "";
+        
+        // Simulate thinking delay
+        await Task.Delay(1000);
+        
+        // Simple mock responses
+        string reply = "That's an interesting question! Sreedev is an expert in .NET and Blazor. You can reach out via the contact form to discuss more details.";
+        if (userMsg.ToLower().Contains("project"))
+        {
+            reply = "Sreedev's flagship project is the Document Automation System built with .NET 8 and Blazor, which handles over 1000 documents per month.";
+        }
+        else if (userMsg.ToLower().Contains("skill") || userMsg.ToLower().Contains("tech"))
+        {
+            reply = "He specializes in C#, .NET 8, ASP.NET Core, Blazor, SQL Server, and REST APIs.";
+        }
+        else if (userMsg.ToLower().Contains("experience"))
+        {
+            reply = "He has over 3 years of experience and is currently a Software Engineer at Inspine Technologies, where he achieved an 82% improvement in API response times.";
+        }
+        
+        Messages.Add(new ChatMessage { Text = reply, IsUser = false });
+        StateHasChanged();
+    }
+
+    private async Task HandleKeyUp(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            await SendMessage();
+        }
+    }
+
+    public class ChatMessage
+    {
+        public string Text { get; set; } = "";
+        public bool IsUser { get; set; }
+    }
+}

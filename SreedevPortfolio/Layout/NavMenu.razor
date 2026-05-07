@@ -1,0 +1,39 @@
+﻿<nav class="glass-nav">
+    <div class="main-container d-flex justify-content-between align-items-center">
+        <a class="navbar-brand fw-bold fs-4 text-white text-decoration-none" href="#">
+            <span class="text-gradient">Sreedev</span> C S
+        </a>
+
+        <div class="d-none d-md-flex gap-4">
+            <a href="#about" class="nav-link text-white text-decoration-none">About</a>
+            <a href="#skills" class="nav-link text-white text-decoration-none">Skills</a>
+            <a href="#experience" class="nav-link text-white text-decoration-none">Experience</a>
+            <a href="#projects" class="nav-link text-white text-decoration-none">Projects</a>
+            <a href="#contact" class="nav-link text-white text-decoration-none">Contact</a>
+        </div>
+
+        <button class="navbar-toggler d-md-none border-0 text-white bg-transparent" type="button" @onclick="ToggleNavMenu">
+            <i class="bi bi-list fs-2"></i>
+        </button>
+    </div>
+
+    @if (!collapseNavMenu)
+    {
+        <div class="mobile-nav d-md-none glass-panel mt-3 mx-3 p-3 text-center animate-fade-up">
+            <a href="#about" class="d-block py-2 text-white text-decoration-none" @onclick="ToggleNavMenu">About</a>
+            <a href="#skills" class="d-block py-2 text-white text-decoration-none" @onclick="ToggleNavMenu">Skills</a>
+            <a href="#experience" class="d-block py-2 text-white text-decoration-none" @onclick="ToggleNavMenu">Experience</a>
+            <a href="#projects" class="d-block py-2 text-white text-decoration-none" @onclick="ToggleNavMenu">Projects</a>
+            <a href="#contact" class="d-block py-2 text-white text-decoration-none" @onclick="ToggleNavMenu">Contact</a>
+        </div>
+    }
+</nav>
+
+@code {
+    private bool collapseNavMenu = true;
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+}

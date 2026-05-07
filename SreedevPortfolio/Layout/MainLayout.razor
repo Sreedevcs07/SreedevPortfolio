@@ -1,0 +1,23 @@
+﻿@inherits LayoutComponentBase
+
+<div class="portfolio-layout">
+    <NavMenu />
+
+    <main>
+        @Body
+    </main>
+</div>
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+</div>
+
+<style>
+    .portfolio-layout {
+        position: relative;
+        min-height: 100vh;
+        background-color: var(--bg-dark);
+    }
+</style>
